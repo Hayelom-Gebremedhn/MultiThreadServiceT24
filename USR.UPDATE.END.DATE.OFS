@@ -1,0 +1,40 @@
+SUBROUTINE USR.UPDATE.END.DATE.OFS(USER.ID)
+*-----------------------------------------------------------------------------
+*
+*-----------------------------------------------------------------------------
+* Modification History :
+*PLEASE ALWAYS EXCUTE FROM NEW SESSION TO SEE THE CHANGES.
+*-----------------------------------------------------------------------------
+    $INSERT I_COMMON
+    $INSERT I_EQUATE
+    $INSERT I_F.USER
+    $INSERT I_F.COMPANY
+	  $INSERT I_USR.UPDATE.END.DATE.OFS.COMMON
+    
+*-----------------------------------------------------------
+
+Y.OFS.SOURCE = 'OFS.LOAD1'
+Y.OFS.MSG.ID = ''
+Y.OPTIONS = ''
+Y.OFS.RESPONSE = ""
+
+
+	 CALL F.READ(FN.USER,USER.ID,R.USR,F.USER,ERR.USER)
+   
+          USER.NAME = R.USR<EB.USE.USER.NAME>
+		
+		      END.DATE.PROFILE = R.USR<EB.USE.END.DATE.PROFILE>
+			  CALL CDT('', END.DATE.PROFILE, '+365C')
+
+          PRINT 'User.Id: ': USER.ID :'| End date  :': END.DATE.PROFILE:' | User name:': USER.NAME
+          
+          
+          Y.OFS.MESSAGE = 'USER,/I/PROCESS//0,//,':USER.ID:',END.DATE.PROFILE= ':END.DATE.PROFILE
+          
+          CALL OFS.POST.MESSAGE(Y.OFS.MESSAGE,Y.OFS.MSG.ID,Y.OFS.SOURCE,Y.OPTIONS)
+          CALL JOURNAL.UPDATE('')
+
+    
+        
+ END
+        

@@ -1,0 +1,24 @@
+SUBROUTINE USR.UPDATE.END.DATE.OFS.LOAD
+*-----------------------------------------------------------------------------
+*
+*-----------------------------------------------------------------------------
+* Modification History :
+*-----------------------------------------------------------------------------
+    $INSERT I_COMMON
+    $INSERT I_EQUATE
+    $INSERT I_F.USER
+    $INSERT I_F.COMPANY
+    $INSERT I_USR.UPDATE.END.DATE.OFS.COMMON
+	
+
+*-----------------------------------------------------------------------------
+
+*INIT
+
+FN.USER = 'F.USER'
+F.USER = ''
+    
+    CALL OPF(FN.USER,F.USER)
+
+RETURN
+END
