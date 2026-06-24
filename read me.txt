@@ -1,8 +1,7 @@
 1.copy all these files to the env't.
-2. edit the USR.UPDATE.END.DATE.OFS file with the end date you want
-3. compile all the files
-4. create pgm file for USR.UPDATE.END.DATE.OFS
-5. create batch file 
-6.create TS service to run the service
-7. create work load profile and link to TS service
-8. start tsm,ofs message and this service to see the output.
+2. compile all the files
+3. create pgm file for USR.UPDATE.END.DATE.OFS
+4. create batch file 
+5.create TS service to run the service
+6. create work load profile and link to TS service
+7. start tsm,ofs message and this service to see the output.
